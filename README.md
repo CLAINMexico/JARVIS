@@ -51,6 +51,8 @@ Todos los comandos **`pnpm`** de esta documentación se ejecutan desde ahí.
 pnpm install
 ```
 
+Si cambias el código de un paquete **`@jarvis/*`**, ejecuta **`pnpm build`** o **`pnpm dev`** para que las aplicaciones usen la nueva versión.
+
 ### 5. Preparar la configuración de Sandbox-API
 
 ```bash

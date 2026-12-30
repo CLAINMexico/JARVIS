@@ -3,6 +3,7 @@ lockfileVersion: '9.0'
 settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
+  injectWorkspacePackages: true
 
 importers:
 
@@ -22,22 +23,22 @@ importers:
     dependencies:
       '@jarvis/bootstrap':
         specifier: workspace:*
-        version: link:../../packages/bootstrap
+        version: file:packages/bootstrap
       '@jarvis/config':
         specifier: workspace:*
-        version: link:../../packages/config
+        version: file:packages/config
       '@jarvis/core':
         specifier: workspace:*
-        version: link:../../packages/core
+        version: file:packages/core
       '@jarvis/http':
         specifier: workspace:*
-        version: link:../../packages/http
+        version: file:packages/http
       '@jarvis/logger':
         specifier: workspace:*
-        version: link:../../packages/logger
+        version: file:packages/logger
       '@jarvis/security':
         specifier: workspace:*
-        version: link:../../packages/security
+        version: file:packages/security
       fastify:
         specifier: ^5.8.5
         version: 5.8.5
@@ -53,13 +54,13 @@ importers:
     dependencies:
       '@jarvis/config':
         specifier: workspace:*
-        version: link:../config
+        version: file:packages/config
       '@jarvis/core':
         specifier: workspace:*
-        version: link:../core
+        version: file:packages/core
       '@jarvis/logger':
         specifier: workspace:*
-        version: link:../logger
+        version: file:packages/logger
     devDependencies:
       typescript:
         specifier: ^5.7.0
@@ -69,7 +70,7 @@ importers:
     dependencies:
       '@jarvis/core':
         specifier: workspace:*
-        version: link:../core
+        version: file:packages/core
     devDependencies:
       typescript:
         specifier: ^5.7.0
@@ -91,7 +92,7 @@ importers:
     dependencies:
       '@jarvis/core':
         specifier: workspace:*
-        version: link:../core
+        version: file:packages/core
     devDependencies:
       typescript:
         specifier: ^5.7.0
@@ -101,7 +102,7 @@ importers:
     dependencies:
       '@jarvis/http':
         specifier: workspace:*
-        version: link:../http
+        version: file:packages/http
       jose:
         specifier: ^6.0.13
         version: 6.2.3
@@ -285,6 +286,24 @@ packages:
 
   '@fastify/proxy-addr@5.1.0':
     resolution: {integrity: sha512-INS+6gh91cLUjB+PVHfu1UqcB76Sqtpyp7bnL+FYojhjygvOPA9ctiD/JDKsyD9Xgu4hUhCSJBPig/w7duNajw==}
+
+  '@jarvis/bootstrap@file:packages/bootstrap':
+    resolution: {directory: packages/bootstrap, type: directory}
+
+  '@jarvis/config@file:packages/config':
+    resolution: {directory: packages/config, type: directory}
+
+  '@jarvis/core@file:packages/core':
+    resolution: {directory: packages/core, type: directory}
+
+  '@jarvis/http@file:packages/http':
+    resolution: {directory: packages/http, type: directory}
+
+  '@jarvis/logger@file:packages/logger':
+    resolution: {directory: packages/logger, type: directory}
+
+  '@jarvis/security@file:packages/security':
+    resolution: {directory: packages/security, type: directory}
 
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
@@ -566,6 +585,29 @@ snapshots:
     dependencies:
       '@fastify/forwarded': 3.0.1
       ipaddr.js: 2.4.0
+
+  '@jarvis/bootstrap@file:packages/bootstrap':
+    dependencies:
+      '@jarvis/config': file:packages/config
+      '@jarvis/core': file:packages/core
+      '@jarvis/logger': file:packages/logger
+
+  '@jarvis/config@file:packages/config':
+    dependencies:
+      '@jarvis/core': file:packages/core
+
+  '@jarvis/core@file:packages/core': {}
+
+  '@jarvis/http@file:packages/http': {}
+
+  '@jarvis/logger@file:packages/logger':
+    dependencies:
+      '@jarvis/core': file:packages/core
+
+  '@jarvis/security@file:packages/security':
+    dependencies:
+      '@jarvis/http': file:packages/http
+      jose: 6.2.3
 
   '@pinojs/redact@0.4.0': {}
 

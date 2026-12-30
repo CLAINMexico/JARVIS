@@ -16,6 +16,7 @@
 - Se actualizó la instalación en **`README.md`** para usar el contenedor **`node`** de **StackHub**.
 - Se actualizaron los comandos en **`apps/sandbox-api/README.md`**.
 - Se actualizaron los hosts de SQL Server y Mailpit en **`settings.example.json`** con los nombres de servicio de **StackHub**.
+- Se configuró PNPM en **`pnpm-workspace.yaml`** para copiar los paquetes **`@jarvis/*`** en lugar de usar enlaces simbólicos, que Windows no permite en la carpeta montada en Docker.
 
 ---
 
