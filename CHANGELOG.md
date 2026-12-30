@@ -1,5 +1,45 @@
 # CHANGELOG | J.A.R.V.I.S.
 
+## **`v.0.23.0`**
+
+### Resumen
+
+**`J.A.R.V.I.S.`** deja su ambiente Docker propio y pasa a desarrollarse sobre **StackHub**, el ambiente de desarrollo de **CLAIN México**.
+
+También se homologan las versiones de **Node.js** y **PNPM** con las de **StackHub**, y se actualizan **TypeScript** y las dependencias.
+
+---
+
+### Cambios
+
+- Se eliminó **`docker-compose.yml`** y la carpeta **`docker/`**.
+- Se eliminó **`.env.example`** de la raíz, porque solo lo usaba Docker Compose. El de **`apps/sandbox-api`** se conserva.
+- Se eliminaron los scripts **`docker:*`** de **`package.json`**.
+- Se actualizó la instalación en **`README.md`** para usar el contenedor **`node`** de **StackHub**.
+- Se actualizaron los comandos en **`apps/sandbox-api/README.md`**.
+- Se actualizaron los hosts de SQL Server y Mailpit en **`settings.example.json`** con los nombres de servicio de **StackHub**.
+- Se configuró PNPM en **`pnpm-workspace.yaml`** para copiar los paquetes **`@jarvis/*`** en lugar de usar enlaces simbólicos, que Windows no permite en la carpeta montada en Docker.
+- Se actualizó **PNPM** de **`11.8.0`** a **`12.30.1`**, la versión de **StackHub**.
+- Se actualizó la versión mínima de **Node.js** de **`22`** a **`26`** y la de **PNPM** de **`11`** a **`12`** en **`engines`**.
+- Se actualizó **TypeScript** de **`5`** a **`7`** en todos los paquetes y en **`Sandbox-API`**.
+- Se actualizaron **`@types/node`**, **`tsx`**, **`fastify`** y **`jose`**.
+
+---
+
+### Mejoras
+
+- Se mantiene un solo ambiente de desarrollo para todos los proyectos.
+- Se usan las mismas versiones de Node.js y PNPM que proporciona **StackHub**.
+- Se evitan conflictos de puertos entre **`J.A.R.V.I.S.`** y **StackHub**.
+
+---
+
+### Correcciones
+
+- No aplica.
+
+---
+
 ## **`v.0.22.0`**
 
 ### Resumen

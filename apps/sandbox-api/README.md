@@ -50,16 +50,18 @@ El archivo **`.env`** debe contener valores sensibles o secretos locales.
 
 ## Ejecución
 
-Para ejecutar **`Sandbox-API`** desde la raíz del monorepo:
+Los comandos se ejecutan dentro del contenedor **`node`** de **StackHub**, en la raíz del monorepo.
+
+Para ejecutar **`Sandbox-API`**:
 
 ```bash
-docker compose exec jarvis-node pnpm dev
+pnpm dev
 ```
 
 También puede ejecutarse filtrando directamente la aplicación:
 
 ```bash
-docker compose exec jarvis-node pnpm --filter @jarvis/sandbox-api dev
+pnpm --filter @jarvis/sandbox-api dev
 ```
 
 ---
@@ -69,7 +71,7 @@ docker compose exec jarvis-node pnpm --filter @jarvis/sandbox-api dev
 Para validar el flujo completo del proyecto:
 
 ```bash
-docker compose exec jarvis-node pnpm verify
+pnpm verify
 ```
 
 El comando **`verify`** ejecuta:
@@ -84,8 +86,8 @@ dev
 Para validar solamente **`Sandbox-API`**:
 
 ```bash
-docker compose exec jarvis-node pnpm --filter @jarvis/sandbox-api build
-docker compose exec jarvis-node pnpm --filter @jarvis/sandbox-api typecheck
+pnpm --filter @jarvis/sandbox-api build
+pnpm --filter @jarvis/sandbox-api typecheck
 ```
 
 Si la validación finaliza correctamente, significa que **`Sandbox-API`** puede arrancar usando los paquetes actuales de **`J.A.R.V.I.S.`**.

@@ -18,42 +18,53 @@ El objetivo de **`J.A.R.V.I.S.`** es proporcionar un núcleo capaz de centraliza
 
 ## Instalación
 
+**`J.A.R.V.I.S.`** se desarrolla sobre **[StackHub](https://github.com/CLAINMexico/StackHub)**, el ambiente de desarrollo en Docker de **CLAIN México**. **StackHub** proporciona Node.js, PNPM, las bases de datos y los servicios de apoyo.
+
 Para realizar la instalación de **`J.A.R.V.I.S.`**, se deben seguir los siguientes pasos:
 
-### 1. Clonar el repositorio
+### 1. Levantar StackHub
+
+Instala y levanta **StackHub** como indica su **README.md**.
+
+### 2. Clonar el repositorio
+
+Clona **`J.A.R.V.I.S.`** dentro de la carpeta definida en **`PROJECTS_PATH`** de **StackHub**:
 
 ```bash
 git clone https://github.com/CLAINMexico/JARVIS.git
 ```
 
-### 2. Entrar al directorio del proyecto
+### 3. Entrar al contenedor de Node
 
 ```bash
-cd JARVIS
+docker exec -it node bash
+cd /var/www/html/JARVIS
 ```
 
-### 3. Copiar el archivo de variables de entorno
+Si usas **`CONTAINER_PREFIX`** en **StackHub**, agrega el prefijo al nombre del contenedor.
+
+Todos los comandos **`pnpm`** de esta documentación se ejecutan desde ahí.
+
+### 4. Instalar las dependencias del monorepo
 
 ```bash
-cp .env.example .env
+pnpm install
 ```
 
-### 4. Levantar el ambiente de desarrollo
+Si cambias el código de un paquete **`@jarvis/*`**, ejecuta **`pnpm build`** o **`pnpm dev`** para que las aplicaciones usen la nueva versión.
+
+### 5. Preparar la configuración de Sandbox-API
 
 ```bash
-docker compose up -d --build
+cp apps/sandbox-api/settings.example.json apps/sandbox-api/settings.json
 ```
 
-### 5. Instalar las dependencias del monorepo
-
-```bash
-docker compose exec jarvis-node pnpm install
-```
+Ajusta los valores como se indica en [apps/sandbox-api/README.md](apps/sandbox-api/README.md).
 
 ### 6. Verificar la instalación
 
 ```bash
-docker compose exec jarvis-node pnpm verify
+pnpm verify
 ```
 
 Si el comando finaliza correctamente, el ambiente base de **`J.A.R.V.I.S.`** estará listo para desarrollo.
@@ -105,14 +116,14 @@ Paquete base de seguridad para firmar, verificar y validar peticiones HTTP dentr
 ## Scripts
 
 ```bash
-docker compose exec jarvis-node pnpm clean
-docker compose exec jarvis-node pnpm build
-docker compose exec jarvis-node pnpm typecheck
-docker compose exec jarvis-node pnpm dev
-docker compose exec jarvis-node pnpm verify
+pnpm clean
+pnpm build
+pnpm typecheck
+pnpm dev
+pnpm verify
 ```
 
-El comando **`docker compose exec jarvis-node pnpm verify`** ejecuta:
+El comando **`pnpm verify`** ejecuta:
 
 ```txt
 clean

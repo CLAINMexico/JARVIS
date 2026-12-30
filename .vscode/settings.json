@@ -54,9 +54,5 @@
   "[yaml]": {
     "editor.tabSize": 2,
     "editor.insertSpaces": true
-  },
-  "[dockercompose]": {
-    "editor.tabSize": 2,
-    "editor.insertSpaces": true
   }
 }

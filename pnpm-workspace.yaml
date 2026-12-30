@@ -5,3 +5,12 @@ packages:
   - "examples/*"
 allowBuilds:
   esbuild: true
+
+# En Windows, la carpeta de proyectos montada en Docker no permite enlaces simbólicos.
+# PNPM copia los paquetes @jarvis/* a node_modules en lugar de enlazarlos, y actualiza
+# esas copias cada vez que se ejecuta "build".
+injectWorkspacePackages: true
+dedupeInjectedDeps: false
+hoistWorkspacePackages: false
+syncInjectedDepsAfterScripts:
+  - build
