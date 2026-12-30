@@ -60,7 +60,7 @@
       "connections": {
         "mssql": {
           "driver": "mssql",
-          "host": "0.0.0.0",
+          "host": "mssql",
           "port": 1433,
           "database": "SETTINGS_DATABASE_NAME",
           "username": "SETTINGS_DATABASE_USERNAME",
@@ -88,7 +88,7 @@
       "channels": {
         "email": {
           "provider": "smtp",
-          "host": "0.0.0.0",
+          "host": "mailpit",
           "port": 1025,
           "secure": false,
           "username": "SETTINGS_NOTIFICATIONS_EMAIL_USERNAME",

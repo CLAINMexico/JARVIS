@@ -1,7 +1,7 @@
 {
   "name": "J.A.R.V.I.S.",
   "description": "JavaScript Architecture Runtime for Versatile Intelligent Services",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "author": "CLAIN México, S.A. de C.V.",
   "license": "UNLICENSED",
   "private": true,
@@ -18,12 +18,7 @@
     "clean:packages": "pnpm --filter @jarvis/core run clean && pnpm --filter @jarvis/config run clean && pnpm --filter @jarvis/logger run clean && pnpm --filter @jarvis/bootstrap run clean && pnpm --filter @jarvis/http run clean && pnpm --filter @jarvis/security run clean",
     "build:packages": "pnpm --filter @jarvis/core build && pnpm --filter @jarvis/config build && pnpm --filter @jarvis/logger build && pnpm --filter @jarvis/bootstrap build && pnpm --filter @jarvis/http build && pnpm --filter @jarvis/security build",
     "typecheck:packages": "pnpm --filter @jarvis/core typecheck && pnpm --filter @jarvis/config typecheck && pnpm --filter @jarvis/logger typecheck && pnpm --filter @jarvis/bootstrap typecheck && pnpm --filter @jarvis/http typecheck && pnpm --filter @jarvis/security typecheck",
-    "verify": "pnpm clean && pnpm build && pnpm typecheck && pnpm dev",
-    "docker:up": "docker compose up -d --build",
-    "docker:down": "docker compose down",
-    "docker:logs": "docker compose logs -f",
-    "docker:ps": "docker compose ps",
-    "docker:shell": "docker compose exec jarvis-node sh"
+    "verify": "pnpm clean && pnpm build && pnpm typecheck && pnpm dev"
   },
   "keywords": [
     "jarvis",

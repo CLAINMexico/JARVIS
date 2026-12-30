@@ -1,5 +1,37 @@
 # CHANGELOG | J.A.R.V.I.S.
 
+## **`v.0.23.0`**
+
+### Resumen
+
+**`J.A.R.V.I.S.`** deja su ambiente Docker propio y pasa a desarrollarse sobre **StackHub**, el ambiente de desarrollo de **CLAIN México**.
+
+---
+
+### Cambios
+
+- Se eliminó **`docker-compose.yml`** y la carpeta **`docker/`**.
+- Se eliminó **`.env.example`** de la raíz, porque solo lo usaba Docker Compose. El de **`apps/sandbox-api`** se conserva.
+- Se eliminaron los scripts **`docker:*`** de **`package.json`**.
+- Se actualizó la instalación en **`README.md`** para usar el contenedor **`node`** de **StackHub**.
+- Se actualizaron los comandos en **`apps/sandbox-api/README.md`**.
+- Se actualizaron los hosts de SQL Server y Mailpit en **`settings.example.json`** con los nombres de servicio de **StackHub**.
+
+---
+
+### Mejoras
+
+- Se mantiene un solo ambiente de desarrollo para todos los proyectos.
+- Se evitan conflictos de puertos entre **`J.A.R.V.I.S.`** y **StackHub**.
+
+---
+
+### Correcciones
+
+- No aplica.
+
+---
+
 ## **`v.0.22.0`**
 
 ### Resumen
