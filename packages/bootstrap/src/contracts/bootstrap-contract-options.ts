@@ -9,4 +9,15 @@ export interface BootstrapOptions {
    * ./settings.json
    */
   settingsFile: string;
+
+  /**
+   * Ruta del archivo .env que se debe cargar antes de leer settings.json.
+   *
+   * Si no se define, no se carga ningún archivo. Si se define y el archivo no
+   * existe, se usan solo las variables que ya existen en el proceso.
+   *
+   * Ejemplo:
+   * ./.env
+   */
+  envFile?: string;
 }

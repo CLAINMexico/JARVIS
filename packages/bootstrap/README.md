@@ -12,6 +12,7 @@ El objetivo de **`@jarvis/bootstrap`** es preparar los valores base que necesita
 
 Actualmente, este paquete permite:
 
+- Cargar el archivo **`.env`** cuando se define **`envFile`**.
 - Leer **`settings.json`**.
 - Crear una instancia de **`ConfigService`**.
 - Normalizar datos de la aplicación.
@@ -208,7 +209,8 @@ Ejemplo de uso con **`@jarvis/core`**, **`@jarvis/config`** y **`@jarvis/logger`
 
 ```ts
 const jarvisBootstrap = await createJarvisBootstrap({
-  settingsFile: './settings.json'
+  settingsFile: './settings.json',
+  envFile: './.env'
 });
 
 const configModule = createConfigModule({
@@ -227,6 +229,8 @@ const core = await Jarvis.boot({
 });
 ```
 
+**`envFile`** es opcional. Si el archivo no existe, se usan solo las variables que ya existen en el proceso.
+
 ---
 
 ## Notas
@@ -238,6 +242,8 @@ Su responsabilidad es preparar los valores iniciales para que una aplicación pu
 El flujo esperado es:
 
 ```txt
+.env
+↓
 settings.json
 ↓
 @jarvis/bootstrap

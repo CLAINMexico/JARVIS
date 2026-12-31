@@ -44,7 +44,15 @@ cp apps/sandbox-api/.env.example apps/sandbox-api/.env
 
 El archivo **`settings.json`** contiene configuración no sensible de la aplicación.
 
-El archivo **`.env`** debe contener valores sensibles o secretos locales.
+El archivo **`.env`** debe contener valores sensibles o secretos locales. Se carga automáticamente al arrancar.
+
+Si una variable ya existe en el proceso o contenedor, tiene prioridad sobre el valor de **`.env`**.
+
+La variable **`SETTINGS_SECURITY_JWT_SECRET`** es obligatoria. Para generar un valor seguro:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+```
 
 ---
 
@@ -455,6 +463,14 @@ issuer   = J.A.R.V.I.S.
 audience = Sandbox-API
 ```
 
+El valor **`secret`** debe ser el nombre de una variable de entorno con prefijo **`SETTINGS_`**. La aplicación no arranca y termina con código de salida **`1`** cuando:
+
+```txt
+api.jwt.secret no está configurado
+api.jwt.secret contiene el secreto en lugar del nombre de la variable
+la variable de entorno no existe o está vacía
+```
+
 **`Sandbox-API`** usa esta configuración para crear una instancia de **`SecurityJwtService`** y exponer rutas HTTP de prueba para firma y verificación de tokens JWT.
 
 ---
@@ -554,6 +570,8 @@ Formato de respuesta de error:
   }
 }
 ```
+
+Las respuestas **`401`** y **`403`** no incluyen **`details`**, para no exponer roles requeridos, permisos ni contenido del token.
 
 ---
 
@@ -1467,6 +1485,8 @@ logs/
 ## Flujo de arranque
 
 ```txt
+.env
+↓
 settings.json
 ↓
 @jarvis/bootstrap
@@ -1483,6 +1503,8 @@ registerSandboxHttpRoutes()
 ↓
 Fastify HTTP/HTTPS
 ```
+
+Si el arranque falla, se ejecuta el apagado seguro y el proceso termina con código de salida **`1`**.
 
 ---
 

@@ -29,22 +29,40 @@ function getSandboxSecurityString(
 }
 
 /**
- * Resuelve un valor de configuración que puede venir como placeholder.
+ * Prefijo oficial de las variables de entorno referenciadas en settings.json.
+ */
+const SandboxSecurityEnvPrefix = 'SETTINGS_';
+
+/**
+ * Resuelve el secreto JWT desde la variable de entorno indicada en
+ * settings.json.
  *
  * Ejemplo:
  * SETTINGS_SECURITY_JWT_SECRET
  *
- * Si existe una variable de entorno con ese nombre, devuelve su valor.
- * Si no existe, devuelve el valor original.
+ * El nombre de la variable nunca se usa como secreto. Si la variable no existe
+ * o está vacía, se detiene el arranque para evitar firmar tokens con un valor
+ * público.
+ *
+ * El mensaje de error no incluye el valor configurado cuando no parece una
+ * referencia, porque podría ser un secreto escrito por error en settings.json.
  */
-function resolveSandboxSecurityEnvValue(value: string): string {
-  const envValue = process.env[value];
-
-  if (typeof envValue === 'string' && envValue.trim().length > 0) {
-    return envValue;
+function resolveSandboxSecuritySecret(reference: string): string {
+  if (reference.length === 0) {
+    throw new Error('Sandbox-API | api.jwt.secret no está configurado en settings.json.');
   }
 
-  return value;
+  if (!reference.startsWith(SandboxSecurityEnvPrefix)) {
+    throw new Error(`Sandbox-API | api.jwt.secret debe ser el nombre de una variable de entorno con prefijo ${SandboxSecurityEnvPrefix}, no el secreto. El valor real debe vivir en .env.`);
+  }
+
+  const secret = process.env[reference];
+
+  if (typeof secret !== 'string' || secret.trim().length === 0) {
+    throw new Error(`Sandbox-API | Falta el secreto JWT. Define ${reference} con un valor en apps/sandbox-api/.env o como variable de entorno.`);
+  }
+
+  return secret;
 }
 
 /**
@@ -53,22 +71,18 @@ function resolveSandboxSecurityEnvValue(value: string): string {
  * Reglas oficiales:
  * - issuer queda fijo como J.A.R.V.I.S.
  * - audience se resuelve desde app.name.
- * - secret puede venir como placeholder de variable de entorno.
+ * - secret debe ser el nombre de una variable de entorno con valor.
  */
 export function resolveSandboxSecurityJwtOptions(
   config: ConfigService,
   appName: string
 ): SecurityJwtOptions {
-  const rawSecret = getSandboxSecurityString(
-    config.get('api.jwt.secret'),
-    ''
+  const secret = resolveSandboxSecuritySecret(
+    getSandboxSecurityString(
+      config.get('api.jwt.secret'),
+      ''
+    )
   );
-
-  const secret = resolveSandboxSecurityEnvValue(rawSecret);
-
-  if (secret.length === 0) {
-    throw new Error('Sandbox-API | api.jwt.secret no está configurado.');
-  }
 
   const accessTokenExpiresIn = getSandboxSecurityString(
     config.get('api.jwt.accessTokenExpiresIn'),

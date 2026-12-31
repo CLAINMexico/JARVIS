@@ -214,14 +214,12 @@ Respuesta segura:
   "statusCode": 401,
   "error": {
     "code": "UNAUTHORIZED",
-    "message": "Token JWT inválido o expirado.",
-    "details": {
-      "package": "@jarvis/security",
-      "event": "security.jwt.invalid"
-    }
+    "message": "Token JWT inválido o expirado."
   }
 }
 ```
+
+En errores **`401`** y **`403`**, **`details`** se conserva en el error para diagnóstico interno, pero no se incluye en la respuesta. En los demás errores sí se incluye, por lo que solo debe contener información segura para el cliente.
 
 Cuando el error se envía a **`@jarvis/logger`**, el logger puede decidir si imprime el error completo o resumido según su configuración.
 

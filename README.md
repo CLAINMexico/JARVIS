@@ -57,6 +57,13 @@ Si cambias el código de un paquete **`@jarvis/*`**, ejecuta **`pnpm build`** o 
 
 ```bash
 cp apps/sandbox-api/settings.example.json apps/sandbox-api/settings.json
+cp apps/sandbox-api/.env.example apps/sandbox-api/.env
+```
+
+Define **`SETTINGS_SECURITY_JWT_SECRET`** en **`apps/sandbox-api/.env`**. Sin ese valor, la aplicación no arranca. Para generar uno seguro:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
 ```
 
 Ajusta los valores como se indica en [apps/sandbox-api/README.md](apps/sandbox-api/README.md).

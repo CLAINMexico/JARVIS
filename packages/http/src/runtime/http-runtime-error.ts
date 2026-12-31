@@ -11,9 +11,25 @@ import type {
   HttpErrorCode
 } from '../contracts/http-contract-error-code.js';
 
+import {
+  HTTP_STATUS
+} from '../contracts/http-contract-status-code.js';
+
 import type {
   HttpStatusCode
 } from '../contracts/http-contract-status-code.js';
+
+/**
+ * Códigos de estado que nunca exponen details en la respuesta HTTP.
+ *
+ * En autenticación y autorización, details describe reglas internas, como
+ * roles requeridos, permisos o contenido del token, que el cliente no debe
+ * conocer.
+ */
+const RestrictedDetailsStatusCodes: readonly HttpStatusCode[] = [
+  HTTP_STATUS.UNAUTHORIZED,
+  HTTP_STATUS.FORBIDDEN
+];
 
 /**
  * Error HTTP controlado del ecosistema J.A.R.V.I.S.
@@ -38,7 +54,10 @@ export class JarvisHttpError extends Error {
   public readonly code: HttpErrorCode;
 
   /**
-   * Detalles adicionales seguros para el cliente.
+   * Detalles adicionales del error.
+   *
+   * Se incluyen en la respuesta HTTP, excepto en errores 401 y 403, donde
+   * solo quedan disponibles para diagnóstico interno.
    */
   public readonly details?: HttpErrorDetails;
 
@@ -76,15 +95,20 @@ export class JarvisHttpError extends Error {
    *
    * Esta respuesta puede enviarse al cliente sin exponer información interna
    * como stack traces, errores originales o detalles sensibles del servidor.
+   *
+   * En errores 401 y 403 se omite details.
    */
   public toResponse(): HttpErrorResponse {
+    const exposeDetails = this.details !== undefined
+      && !RestrictedDetailsStatusCodes.includes(this.statusCode);
+
     return {
       success: false,
       statusCode: this.statusCode,
       error: {
         code: this.code,
         message: this.message,
-        ...(this.details !== undefined ? { details: this.details } : {})
+        ...(exposeDetails ? { details: this.details } : {})
       }
     };
   }

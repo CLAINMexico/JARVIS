@@ -30,6 +30,7 @@ Actualmente, este paquete permite:
 - Crear un módulo compatible con **`JarvisRuntimeModule`**.
 - Cargar configuración desde un objeto directo.
 - Cargar configuración desde un archivo **`settings.json`**.
+- Cargar variables de entorno desde un archivo **`.env`**.
 - Guardar la configuración dentro de **`ConfigService`**.
 - Consultar valores mediante paths separados por punto.
 - Exponer la configuración completa cuando sea necesario.
@@ -134,6 +135,26 @@ Esto permite mantener una separación clara:
 ```txt
 settings.json = estructura y referencias
 .env          = valores sensibles reales
+```
+
+### Carga de .env
+
+**`loadConfigEnvFile()`** carga un archivo **`.env`** dentro de **`process.env`**:
+
+```ts
+import {
+  loadConfigEnvFile
+} from '@jarvis/config';
+
+loadConfigEnvFile('./.env');
+```
+
+Reglas:
+
+```txt
+Las variables que ya existen en el proceso no se sobrescriben.
+Si el archivo no existe, devuelve false y no lanza error.
+Validar las variables obligatorias es responsabilidad de quien las consume.
 ```
 
 ### Configuración por packages

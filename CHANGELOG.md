@@ -1,5 +1,44 @@
 # CHANGELOG | J.A.R.V.I.S.
 
+## **`v.0.23.1`**
+
+### Resumen
+
+Se refuerza la seguridad del arranque y de las respuestas de error de **`J.A.R.V.I.S.`**.
+
+El secreto JWT ahora se lee del archivo **`.env`**, la aplicación no arranca si falta y los errores **`401`** y **`403`** dejan de exponer información interna.
+
+---
+
+### Cambios
+
+- Se agregó la utilidad **`loadConfigEnvFile()`** en **`@jarvis/config`** para cargar un archivo **`.env`**.
+- Se agregó la opción **`envFile`** en **`createJarvisBootstrap()`** de **`@jarvis/bootstrap`**.
+- Se actualizó **`Sandbox-API`** para cargar **`apps/sandbox-api/.env`** al arrancar.
+- Se actualizó **`api.jwt.secret`** para aceptar solamente el nombre de una variable de entorno con prefijo **`SETTINGS_`**.
+- Se actualizó **`JarvisHttpError`** para omitir **`details`** en respuestas **`401`** y **`403`**.
+- Se actualizó **`.env.example`** con el comando para generar un secreto seguro.
+- Se actualizó la documentación de instalación y de los paquetes modificados.
+
+---
+
+### Mejoras
+
+- Se muestra un mensaje claro cuando falta el secreto JWT, sin imprimir su valor.
+- Se da prioridad a las variables del proceso o contenedor sobre las de **`.env`**.
+- Se conserva **`details`** dentro del error para diagnóstico interno.
+- Se permite que cualquier aplicación nueva cargue su **`.env`** desde **`@jarvis/bootstrap`**.
+
+---
+
+### Correcciones
+
+- Se corrigió la firma de tokens JWT con el texto **`SETTINGS_SECURITY_JWT_SECRET`** cuando la variable no estaba definida.
+- Se corrigió la exposición de roles requeridos, permisos, policies y contenido del token en errores **`401`** y **`403`**.
+- Se corrigió el código de salida de un arranque fallido, que terminaba en **`0`** y ahora termina en **`1`**.
+
+---
+
 ## **`v.0.23.0`**
 
 ### Resumen

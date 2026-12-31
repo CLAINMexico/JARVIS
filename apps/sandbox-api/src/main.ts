@@ -133,9 +133,13 @@ async function main(): Promise<void> {
   try {
     /**
      * Prepara la configuración inicial antes de arrancar el runtime.
+     *
+     * El archivo .env se carga primero para que los valores sensibles estén
+     * disponibles en process.env.
      */
     const jarvisBootstrap = await createJarvisBootstrap({
-      settingsFile: './settings.json'
+      settingsFile: './settings.json',
+      envFile: './.env'
     });
 
     /**
@@ -198,7 +202,7 @@ async function main(): Promise<void> {
      * Reglas oficiales:
      * - issuer se fija internamente como J.A.R.V.I.S.
      * - audience se resuelve desde app.name.
-     * - secret puede venir como placeholder de variable de entorno.
+     * - secret debe ser el nombre de una variable de entorno con valor.
      */
     const securityJwtOptions = resolveSandboxSecurityJwtOptions(
       config,
@@ -349,6 +353,15 @@ async function main(): Promise<void> {
       event: 'sandbox.boot.separator'
     });
   } catch (error: unknown) {
+    /**
+     * Un arranque fallido debe terminar con un código de salida distinto de 0
+     * para que Docker, CI o cualquier supervisor lo detecte como error.
+     *
+     * Se usa process.exitCode en lugar de process.exit() para permitir que el
+     * logger termine de escribir y que el apagado seguro se complete.
+     */
+    process.exitCode = 1;
+
     if (logger) {
       logger.fatal('Error durante el arranque de J.A.R.V.I.S.', {
         package: SandboxPackageName,

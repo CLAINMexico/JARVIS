@@ -36,6 +36,7 @@ export interface HttpErrorResponseBody {
    * Detalles adicionales del error.
    *
    * Esta propiedad solo debe incluir información segura para el cliente.
+   * No se incluye en respuestas 401 y 403.
    */
   details?: HttpErrorDetails;
 }

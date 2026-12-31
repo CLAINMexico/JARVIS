@@ -60,6 +60,16 @@ export {
 } from './runtime/config-runtime-file-loader.js';
 
 /**
+ * Utilidad pública para carga de variables de entorno.
+ *
+ * loadConfigEnvFile() permite cargar un archivo .env dentro de process.env
+ * sin sobrescribir las variables que ya existen en el proceso.
+ */
+export {
+  loadConfigEnvFile
+} from './runtime/config-runtime-env-loader.js';
+
+/**
  * Información pública del package @jarvis/config.
  *
  * Este objeto permite identificar el package desde pruebas, diagnósticos

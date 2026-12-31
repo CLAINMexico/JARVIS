@@ -4,6 +4,7 @@ import type {
 
 import {
   ConfigService,
+  loadConfigEnvFile,
   loadConfigFile
 } from '@jarvis/config';
 
@@ -83,6 +84,7 @@ function validateBootstrapServerOptions(
  * los valores base que una aplicación necesita para construir su runtime.
  *
  * Responsabilidades:
+ * - Cargar el archivo .env usando @jarvis/config, cuando se define envFile.
  * - Leer settings.json usando @jarvis/config.
  * - Crear una instancia inicial de ConfigService.
  * - Normalizar datos principales de la aplicación.
@@ -97,6 +99,14 @@ function validateBootstrapServerOptions(
 export async function createJarvisBootstrap(
   options: BootstrapOptions
 ): Promise<BootstrapResult> {
+  /**
+   * Se carga primero el archivo .env para que los valores sensibles estén
+   * disponibles en process.env durante el resto del arranque.
+   */
+  if (options.envFile !== undefined) {
+    loadConfigEnvFile(options.envFile);
+  }
+
   /**
    * Se carga el archivo de configuración base y se crea un ConfigService
    * temporal para consultar valores mediante paths.

@@ -311,6 +311,8 @@ Ejemplo:
 SETTINGS_SECURITY_JWT_SECRET=JARVIS_LOCAL_SECURITY_SECRET
 ```
 
+La aplicación debe detener el arranque si la variable no existe o está vacía. El nombre de la variable nunca debe usarse como secreto.
+
 ---
 
 ## Firma de tokens
