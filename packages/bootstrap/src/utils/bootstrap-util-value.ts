@@ -42,7 +42,7 @@ export function getBootstrapNumber(value: unknown, defaultValue: number): number
     return value;
   }
 
-  if (typeof value === 'string') {
+  if (typeof value === 'string' && value.trim().length > 0) {
     const parsedValue = Number(value);
 
     if (Number.isFinite(parsedValue)) {

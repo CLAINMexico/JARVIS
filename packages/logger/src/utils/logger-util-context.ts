@@ -123,5 +123,13 @@ export function formatLoggerContext(
     return undefined;
   }
 
-  return JSON.stringify(normalizedContext, null, 2);
+  try {
+    return JSON.stringify(normalizedContext, null, 2);
+  } catch {
+    /**
+     * Un contexto con referencias circulares o BigInt no debe impedir que se
+     * registre el mensaje principal.
+     */
+    return '[El contexto no se pudo convertir a JSON]';
+  }
 }

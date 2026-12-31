@@ -169,6 +169,18 @@ async function main(): Promise<void> {
     });
 
     /**
+     * Obtiene @jarvis/logger como servicio registrado en el core.
+     *
+     * Se obtiene antes de arrancar los módulos para que un fallo de arranque
+     * quede registrado en las bitácoras.
+     */
+    logger = core.service<LoggerService>('logger');
+
+    if (!logger) {
+      throw new Error('Sandbox-API | No se pudo resolver el servicio @jarvis/logger.');
+    }
+
+    /**
      * Ejecuta el arranque de los módulos vivos.
      */
     await core.bootModules();
@@ -185,15 +197,6 @@ async function main(): Promise<void> {
 
     if (!config) {
       throw new Error('Sandbox-API | No se pudo resolver el servicio @jarvis/config.');
-    }
-
-    /**
-     * Obtiene @jarvis/logger como servicio registrado en el core.
-     */
-    logger = core.service<LoggerService>('logger');
-
-    if (!logger) {
-      throw new Error('Sandbox-API | No se pudo resolver el servicio @jarvis/logger.');
     }
 
     /**

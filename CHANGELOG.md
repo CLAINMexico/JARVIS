@@ -1,5 +1,42 @@
 # CHANGELOG | J.A.R.V.I.S.
 
+## **`v.0.24.1`**
+
+### Resumen
+
+Se completan los tests automatizados de todos los paquetes existentes de **`J.A.R.V.I.S.`** y de **`Sandbox-API`**.
+
+---
+
+### Cambios
+
+- Se agregaron tests de módulos, servicios, arranque y apagado en **`@jarvis/core`**.
+- Se agregaron tests de lectura de valores, **`settings.json`** y **`.env`** en **`@jarvis/config`**.
+- Se agregaron tests de valores por defecto, normalización y HTTPS en **`@jarvis/bootstrap`**.
+- Se agregaron tests de niveles, formatos, zona horaria, consola y archivos en **`@jarvis/logger`**.
+- Se agregaron tests de respuestas y códigos de estado en **`@jarvis/http`**.
+- Se agregaron tests de las rutas base, la configuración HTTP/HTTPS, el arranque y el apagado seguro en **`Sandbox-API`**.
+- Se actualizó la documentación en **`README.md`** y en **`apps/sandbox-api/README.md`**.
+
+---
+
+### Mejoras
+
+- Se incluyen los tests de todos los paquetes en la revisión de tipos de **`pnpm typecheck`**.
+- Se comprueba que **`settings.example.json`** sea una configuración válida.
+- Se comprueba que un arranque sin secreto JWT termine con código **`1`**.
+
+---
+
+### Correcciones
+
+- Se corrigió **`@jarvis/bootstrap`**, que usaba el puerto **`0`** cuando **`server.port`** era un texto vacío. Ahora usa el valor por defecto.
+- Se corrigió **`@jarvis/logger`**, que perdía el mensaje completo cuando su contexto no se podía convertir a JSON. Ahora registra el mensaje con un aviso.
+- Se corrigió **`@jarvis/core`**, que dejaba módulos sin apagar cuando uno fallaba en **`shutdown()`**. Ahora apaga todos y lanza el error al final.
+- Se corrigió **`Sandbox-API`**, que no registraba en las bitácoras el error de un módulo que fallaba al arrancar.
+
+---
+
 ## **`v.0.24.0`**
 
 ### Resumen

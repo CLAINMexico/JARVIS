@@ -160,7 +160,7 @@ Cada paquete o app guarda sus tests en **`tests/`**, junto a **`src/`**, con el 
 
 Los tests usan la versión compilada de los demás paquetes. Si **`pnpm test:watch`** está activo y cambias un paquete que otro utiliza, ejecuta **`pnpm build:packages`** para que el cambio se refleje.
 
-Los tests no requieren **`settings.json`**, **`.env`** ni certificados.
+Los tests no requieren **`settings.json`**, **`.env`** ni certificados. Los del arranque levantan **`Sandbox-API`** en un proceso aparte, con un puerto libre y una carpeta temporal, por lo que **`main.ts`** aparece en **`0 %`** en la cobertura aunque sí se valida.
 
 ---
 

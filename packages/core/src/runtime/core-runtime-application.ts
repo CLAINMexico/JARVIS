@@ -210,10 +210,32 @@ export class JarvisApplication {
    *
    * Los módulos se apagan en orden inverso al arranque para respetar
    * dependencias simples entre ellos.
+   *
+   * Si un módulo falla, los demás se apagan de todos modos y el error se lanza
+   * al final. Si fallan varios, se lanza un AggregateError con todos.
    */
   public async shutdown(): Promise<void> {
+    const errors: unknown[] = [];
+    const failedModules: string[] = [];
+
     for (const module of [...this.options.runtimeModules].reverse()) {
-      await module.shutdown?.();
+      try {
+        await module.shutdown?.();
+      } catch (error: unknown) {
+        errors.push(error);
+        failedModules.push(module.name);
+      }
+    }
+
+    if (errors.length === 1) {
+      throw errors[0];
+    }
+
+    if (errors.length > 1) {
+      throw new AggregateError(
+        errors,
+        `@jarvis/core | Fallaron varios módulos al apagarse: ${failedModules.join(', ')}.`
+      );
     }
   }
 

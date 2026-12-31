@@ -99,7 +99,7 @@ pnpm --filter @jarvis/sandbox-api typecheck
 pnpm exec vitest run --project @jarvis/sandbox-api
 ```
 
-Los tests validan las rutas protegidas y el secreto JWT sin abrir puertos ni leer **`settings.json`** o **`.env`**.
+Los tests validan las rutas, el secreto JWT, el arranque y el apagado seguro, sin leer tu **`settings.json`** ni tu **`.env`**.
 
 Si la validación finaliza correctamente, ejecuta **`pnpm dev`** para arrancar **`Sandbox-API`** con los paquetes actuales de **`J.A.R.V.I.S.`**.
 

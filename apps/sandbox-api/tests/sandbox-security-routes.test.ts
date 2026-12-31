@@ -162,6 +162,27 @@ describe('Rutas JWT de Sandbox-API', () => {
     expect(verified.json().data.payload.subject).toBe('user-001');
   });
 
+  it.each([
+    '/security/jwt/sign',
+    '/security/jwt/verify'
+  ])('%s responde 400 sin un objeto en el body', async (url) => {
+    expect((await sandbox.server.inject({ method: 'POST', url })).statusCode).toBe(400);
+    expect((await sandbox.server.inject({ method: 'POST', url, payload: [] })).statusCode).toBe(400);
+  });
+
+  it('no firma un token sin subject', async () => {
+    const response = await sandbox.server.inject({
+      method: 'POST',
+      url: '/security/jwt/sign',
+      payload: {
+        tokenType: 'access'
+      }
+    });
+
+    expect(response.statusCode).toBe(401);
+    expect(response.json()).not.toHaveProperty('data');
+  });
+
   it('responde 401 al verificar un token inválido', async () => {
     const response = await sandbox.server.inject({
       method: 'POST',
