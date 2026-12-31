@@ -12,7 +12,8 @@ import type {
 
 import {
   matchSecurityAuthorizationValues,
-  normalizeSecurityAuthorizationValues
+  normalizeSecurityAuthorizationValues,
+  normalizeSecurityPayloadValues
 } from '../utils/security-util-authorization.js';
 
 /**
@@ -24,6 +25,9 @@ import {
 export class SecurityAuthorizationService {
   /**
    * Valida si un payload autenticado cumple con los roles y permisos requeridos.
+   *
+   * Una validación sin roles ni permisos requeridos se rechaza, para que un
+   * olvido no autorice a cualquier usuario autenticado.
    */
   authorize(
     options: SecurityAuthorizationOptions
@@ -38,11 +42,18 @@ export class SecurityAuthorizationService {
       options.requiredPermissions
     );
 
-    const payloadRoles = normalizeSecurityAuthorizationValues(
+    if (requiredRoles.length === 0 && requiredPermissions.length === 0) {
+      throw forbidden('No se definieron roles ni permisos requeridos para esta operación.', {
+        package: '@jarvis/security',
+        event: 'security.authorization.requirements.missing'
+      });
+    }
+
+    const payloadRoles = normalizeSecurityPayloadValues(
       options.payload.roles
     );
 
-    const payloadPermissions = normalizeSecurityAuthorizationValues(
+    const payloadPermissions = normalizeSecurityPayloadValues(
       options.payload.permissions
     );
 

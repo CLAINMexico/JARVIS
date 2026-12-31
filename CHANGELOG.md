@@ -1,5 +1,45 @@
 # CHANGELOG | J.A.R.V.I.S.
 
+## **`v.0.24.0`**
+
+### Resumen
+
+Se agregan los primeros tests automatizados de **`J.A.R.V.I.S.`**, enfocados en la seguridad.
+
+Los tests validan **`@jarvis/security`**, **`@jarvis/http`** y las rutas protegidas de **`Sandbox-API`** con un solo comando: **`pnpm test`**.
+
+---
+
+### Cambios
+
+- Se agregó **`Vitest`** como dependencia de desarrollo en la raíz del monorepo.
+- Se agregó **`vitest.config.mts`** para ejecutar los tests de **`packages/*`** y **`apps/*`**.
+- Se agregaron los scripts **`test`**, **`test:watch`** y **`test:coverage`**.
+- Se agregaron tests de JWT, Bearer Auth, Authorization y Policies en **`@jarvis/security`**.
+- Se agregaron tests de errores y respuestas en **`@jarvis/http`**.
+- Se agregaron tests del secreto JWT y de las rutas de seguridad en **`Sandbox-API`**.
+- Se actualizó **`pnpm verify`** para terminar con los tests en lugar de levantar el servidor.
+- Se actualizó la documentación en **`README.md`** y en los paquetes modificados.
+
+---
+
+### Mejoras
+
+- Se comprueba en cada ejecución que los errores **`401`** y **`403`** no expongan **`details`**.
+- Se incluyen los tests en la revisión de tipos de **`pnpm typecheck`**.
+- Se permite que **`pnpm verify`** finalice por sí solo.
+- Se agregó el evento **`security.authorization.requirements.missing`** para identificar validaciones y policies sin requisitos.
+
+---
+
+### Correcciones
+
+- Se corrigió **`SecurityPolicyService`**, que autorizaba a cualquier usuario autenticado cuando la policy no tenía roles ni permisos requeridos. Ahora responde **`403`**.
+- Se corrigió **`SecurityAuthorizationService`**, que también autorizaba a cualquier usuario autenticado cuando no se indicaban roles ni permisos requeridos. Ahora responde **`403`**.
+- Se corrigió **`SecurityAuthorizationService`**, que fallaba con **`TypeError`** cuando el payload tenía roles o permisos que no eran texto. Ahora esos valores se ignoran.
+
+---
+
 ## **`v.0.23.1`**
 
 ### Resumen

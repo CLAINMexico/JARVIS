@@ -647,6 +647,8 @@ requiredPermissions = permisos requeridos para autorizar la operación
 mode                = modo de evaluación, por defecto all
 ```
 
+Se debe indicar al menos un rol o permiso requerido. Si no hay ninguno, **`SecurityAuthorizationService`** responde **`403 FORBIDDEN`** con el evento **`security.authorization.requirements.missing`**. Para permitir el acceso a cualquier usuario autenticado, basta con usar Bearer Auth sin Authorization.
+
 ---
 
 ## SecurityAuthorizationResult
@@ -814,6 +816,8 @@ requiredRoles       = roles requeridos por la policy
 requiredPermissions = permisos requeridos por la policy
 mode                = modo de evaluación all | any
 ```
+
+Una policy debe tener al menos un rol o permiso requerido. Si no tiene ninguno, **`SecurityPolicyService`** la rechaza con **`403 FORBIDDEN`**. Para permitir el acceso a cualquier usuario autenticado, basta con usar Bearer Auth sin policy.
 
 Ejemplo de una policy definida por una aplicación:
 

@@ -18,6 +18,24 @@ export function normalizeSecurityAuthorizationValues(
 }
 
 /**
+ * Normaliza los roles o permisos recibidos en un payload.
+ *
+ * El contenido de un token no está garantizado por TypeScript. Los valores que
+ * no son texto se descartan, porque nunca pueden cumplir un requisito.
+ */
+export function normalizeSecurityPayloadValues(
+  values: unknown
+): string[] {
+  if (!Array.isArray(values)) {
+    return [];
+  }
+
+  return normalizeSecurityAuthorizationValues(
+    values.filter((value): value is string => typeof value === 'string')
+  );
+}
+
+/**
  * Evalúa si una lista origen cumple con los valores requeridos.
  */
 export function matchSecurityAuthorizationValues(

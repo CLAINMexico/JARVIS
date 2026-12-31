@@ -88,7 +88,7 @@ El comando **`verify`** ejecuta:
 clean
 build
 typecheck
-dev
+test
 ```
 
 Para validar solamente **`Sandbox-API`**:
@@ -96,9 +96,12 @@ Para validar solamente **`Sandbox-API`**:
 ```bash
 pnpm --filter @jarvis/sandbox-api build
 pnpm --filter @jarvis/sandbox-api typecheck
+pnpm exec vitest run --project @jarvis/sandbox-api
 ```
 
-Si la validación finaliza correctamente, significa que **`Sandbox-API`** puede arrancar usando los paquetes actuales de **`J.A.R.V.I.S.`**.
+Los tests validan las rutas protegidas y el secreto JWT sin abrir puertos ni leer **`settings.json`** o **`.env`**.
+
+Si la validación finaliza correctamente, ejecuta **`pnpm dev`** para arrancar **`Sandbox-API`** con los paquetes actuales de **`J.A.R.V.I.S.`**.
 
 ---
 

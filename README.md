@@ -127,6 +127,9 @@ pnpm clean
 pnpm build
 pnpm typecheck
 pnpm dev
+pnpm test
+pnpm test:watch
+pnpm test:coverage
 pnpm verify
 ```
 
@@ -136,8 +139,28 @@ El comando **`pnpm verify`** ejecuta:
 clean
 build
 typecheck
-dev
+test
 ```
+
+Para levantar **`Sandbox-API`** después de verificar, ejecuta **`pnpm dev`**.
+
+---
+
+## Tests
+
+Los tests usan **`Vitest`**, instalado solo como dependencia de desarrollo en la raíz del monorepo. Ningún paquete **`@jarvis/*`** depende de él.
+
+```txt
+pnpm test          = compila los paquetes y ejecuta todos los tests
+pnpm test:watch    = repite los tests afectados al guardar un archivo
+pnpm test:coverage = ejecuta los tests y muestra qué código no tiene tests
+```
+
+Cada paquete o app guarda sus tests en **`tests/`**, junto a **`src/`**, con el nombre del archivo que validan y la terminación **`.test.ts`**.
+
+Los tests usan la versión compilada de los demás paquetes. Si **`pnpm test:watch`** está activo y cambias un paquete que otro utiliza, ejecuta **`pnpm build:packages`** para que el cambio se refleje.
+
+Los tests no requieren **`settings.json`**, **`.env`** ni certificados.
 
 ---
 
